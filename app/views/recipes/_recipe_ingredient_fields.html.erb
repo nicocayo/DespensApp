@@ -1,0 +1,27 @@
+<div class="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 p-3">
+  <%= f.hidden_field :id %>
+  <%= f.hidden_field :_destroy, class: "destroy-field" %>
+
+  <div class="flex-1 min-w-0">
+    <%= f.collection_select :ingredient_id,
+          Ingredient.all.order(:name), :id, :name,
+          { prompt: "Select ingredient" },
+          class: "block w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+  </div>
+
+  <div class="w-24 shrink-0">
+    <%= f.number_field :quantity,
+          placeholder: "Qty",
+          step: "any", min: 0,
+          class: "block w-full rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+  </div>
+
+  <button type="button"
+    class="shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"
+    data-action="nested-form#remove"
+    title="Remove">
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+    </svg>
+  </button>
+</div>

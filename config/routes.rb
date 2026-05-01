@@ -1,0 +1,18 @@
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  root "pantry_items#index"
+
+  resources :ingredients
+  resources :pantry_items
+  resources :recipes
+  resources :shopping_lists do
+    member do
+      post :add_to_pantry
+    end
+    resources :shopping_list_items, only: [ :create, :update, :destroy ]
+  end
+
+  get "cook", to: "cook#index", as: :cook
+  post "cook/generate_shopping_list", to: "cook#generate_shopping_list", as: :cook_generate_shopping_list
+end

@@ -1,0 +1,93 @@
+<% content_for :title, @shopping_list.name %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3">
+      <%= link_to shopping_lists_path, class: "text-gray-400 hover:text-gray-600 transition-colors" do %>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+        </svg>
+      <% end %>
+      <h1 class="text-2xl font-bold text-gray-900"><%= @shopping_list.name %></h1>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%= link_to "Edit", edit_shopping_list_path(@shopping_list),
+            class: "rounded-md px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 transition-colors" %>
+      <%= button_to "Add checked to pantry", add_to_pantry_shopping_list_path(@shopping_list),
+            method: :post,
+            class: "rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors" %>
+    </div>
+  </div>
+
+  <%# Items list %>
+  <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <% if @items.empty? %>
+      <p class="py-10 text-center text-sm text-gray-500">No items yet. Add your first item below.</p>
+    <% else %>
+      <ul id="shopping-list-items" class="divide-y divide-gray-100">
+        <% @items.each do |item| %>
+          <%= turbo_frame_tag dom_id(item) do %>
+            <li class="flex items-center gap-3 px-4 py-3">
+              <%# Checkbox toggle %>
+              <%= button_to shopping_list_shopping_list_item_path(@shopping_list, item),
+                    method: :patch,
+                    params: { shopping_list_item: { checked: !item.checked } },
+                    class: "shrink-0 flex h-5 w-5 items-center justify-center rounded border-2 transition-colors #{item.checked ? 'border-emerald-500 bg-emerald-500' : 'border-gray-300 bg-white hover:border-emerald-400'}" do %>
+                <% if item.checked %>
+                  <svg class="h-3 w-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                <% end %>
+              <% end %>
+
+              <div class="flex-1 min-w-0">
+                <span class="text-sm <%= item.checked ? 'line-through text-gray-400' : 'text-gray-900' %>">
+                  <%= item.ingredient.name %>
+                </span>
+                <span class="ml-1.5 text-xs text-gray-500">
+                  <%= item.quantity %> <%= item.ingredient.unit %>
+                </span>
+              </div>
+
+              <%= button_to shopping_list_shopping_list_item_path(@shopping_list, item),
+                    method: :delete,
+                    data: { turbo_confirm: "Remove this item?" },
+                    class: "shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors" do %>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                </svg>
+              <% end %>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+
+  <%# Add new item form %>
+  <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <h2 class="mb-4 text-sm font-semibold text-gray-900">Add Item</h2>
+    <%= form_with model: [@shopping_list, @new_item],
+          url: shopping_list_shopping_list_items_path(@shopping_list),
+          class: "flex flex-col gap-3 sm:flex-row sm:items-end" do |f| %>
+      <div class="flex-1 space-y-1.5">
+        <%= f.label :ingredient_id, "Ingredient", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.collection_select :ingredient_id,
+              Ingredient.all.order(:name), :id, :name,
+              { prompt: "Select ingredient" },
+              class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+
+      <div class="w-full sm:w-28 space-y-1.5">
+        <%= f.label :quantity, "Quantity", class: "block text-sm font-medium text-gray-700" %>
+        <%= f.number_field :quantity, step: "any", min: 0, placeholder: "Qty",
+              class: "block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+
+      <%= f.submit "Add",
+            class: "w-full sm:w-auto shrink-0 rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer" %>
+    <% end %>
+  </div>
+</div>

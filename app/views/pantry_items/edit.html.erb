@@ -1,0 +1,56 @@
+<% content_for :title, "Edit Pantry Item" %>
+
+<div class="mx-auto max-w-lg space-y-6">
+  <div class="flex items-center gap-3">
+    <%= link_to pantry_items_path, class: "text-gray-400 hover:text-gray-600 transition-colors" do %>
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+      </svg>
+    <% end %>
+    <h1 class="text-xl font-bold text-gray-900">Update Item</h1>
+  </div>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <%= turbo_frame_tag dom_id(@pantry_item) do %>
+      <%= form_with model: @pantry_item, class: "space-y-5" do |f| %>
+        <% if @pantry_item.errors.any? %>
+          <div class="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <ul class="list-inside list-disc space-y-1">
+              <% @pantry_item.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="space-y-1.5">
+          <%= f.label :ingredient_id, "Ingredient", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.grouped_collection_select :ingredient_id,
+                Ingredient.all.group_by(&:category), :last, :first, :id, :name,
+                { prompt: "Select an ingredient" },
+                class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+        </div>
+
+        <div class="space-y-1.5">
+          <%= f.label :quantity, "Quantity", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.number_field :quantity,
+                step: "any", min: 0,
+                class: "block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+        </div>
+
+        <div class="space-y-1.5">
+          <%= f.label :expires_on, "Expiry Date", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.date_field :expires_on,
+                class: "block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+          <p class="text-xs text-gray-400">Optional</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <%= link_to "Cancel", pantry_items_path, class: "text-sm text-gray-500 hover:text-gray-700" %>
+          <%= f.submit "Update Item",
+                class: "rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer" %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

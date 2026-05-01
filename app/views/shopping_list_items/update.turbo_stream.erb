@@ -1,0 +1,33 @@
+<%= turbo_stream.replace dom_id(@item) do %>
+  <li class="flex items-center gap-3 px-4 py-3">
+    <%# Checkbox toggle %>
+    <%= button_to shopping_list_shopping_list_item_path(@shopping_list, @item),
+          method: :patch,
+          params: { shopping_list_item: { checked: !@item.checked } },
+          class: "shrink-0 flex h-5 w-5 items-center justify-center rounded border-2 transition-colors #{@item.checked ? 'border-emerald-500 bg-emerald-500' : 'border-gray-300 bg-white hover:border-emerald-400'}" do %>
+      <% if @item.checked %>
+        <svg class="h-3 w-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+      <% end %>
+    <% end %>
+
+    <div class="flex-1 min-w-0">
+      <span class="text-sm <%= @item.checked ? 'line-through text-gray-400' : 'text-gray-900' %>">
+        <%= @item.ingredient.name %>
+      </span>
+      <span class="ml-1.5 text-xs text-gray-500">
+        <%= @item.quantity %> <%= @item.ingredient.unit %>
+      </span>
+    </div>
+
+    <%= button_to shopping_list_shopping_list_item_path(@shopping_list, @item),
+          method: :delete,
+          data: { turbo_confirm: "Remove this item?" },
+          class: "shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors" do %>
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+      </svg>
+    <% end %>
+  </li>
+<% end %>
