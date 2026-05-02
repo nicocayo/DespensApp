@@ -17,7 +17,7 @@ class ShoppingListsController < ApplicationController
   def create
     @shopping_list = ShoppingList.new(shopping_list_params)
     if @shopping_list.save
-      redirect_to @shopping_list, notice: "Shopping list created."
+      redirect_to @shopping_list, notice: t("shopping.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class ShoppingListsController < ApplicationController
 
   def update
     if @shopping_list.update(shopping_list_params)
-      redirect_to @shopping_list, notice: "Shopping list updated."
+      redirect_to @shopping_list, notice: t("shopping.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,7 +36,7 @@ class ShoppingListsController < ApplicationController
 
   def destroy
     @shopping_list.destroy
-    redirect_to shopping_lists_path, notice: "Shopping list deleted."
+    redirect_to shopping_lists_path, notice: t("shopping.deleted")
   end
 
   def add_to_pantry
@@ -45,7 +45,7 @@ class ShoppingListsController < ApplicationController
       pantry_item.quantity = (pantry_item.quantity || 0) + (item.quantity || 0)
       pantry_item.save!
     end
-    redirect_to @shopping_list, notice: "Checked items added to pantry."
+    redirect_to @shopping_list, notice: t("shopping.checked_to_pantry")
   end
 
   private

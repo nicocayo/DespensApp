@@ -24,30 +24,29 @@
         <% end %>
 
         <div class="space-y-1.5">
-          <%= f.label :ingredient_id, "Ingredient", class: "block text-sm font-medium text-gray-700" %>
-          <%= f.grouped_collection_select :ingredient_id,
-                Ingredient.all.group_by(&:category), :last, :first, :id, :name,
-                { prompt: "Select an ingredient" },
+          <%= f.label :ingredient_id, t("pantry.ingredient"), class: "block text-sm font-medium text-gray-700" %>
+          <%= f.select :ingredient_id,
+                Ingredient.by_category.map { |i| [i.localized_name, i.id] },
+                { prompt: "—" },
                 class: "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
         </div>
 
         <div class="space-y-1.5">
-          <%= f.label :quantity, "Quantity", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.label :quantity, t("pantry.quantity"), class: "block text-sm font-medium text-gray-700" %>
           <%= f.number_field :quantity,
                 step: "any", min: 0,
                 class: "block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
         </div>
 
         <div class="space-y-1.5">
-          <%= f.label :expires_on, "Expiry Date", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.label :expires_on, t("pantry.expires_on"), class: "block text-sm font-medium text-gray-700" %>
           <%= f.date_field :expires_on,
                 class: "block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
-          <p class="text-xs text-gray-400">Optional</p>
         </div>
 
         <div class="flex items-center justify-end gap-3 pt-2">
-          <%= link_to "Cancel", pantry_items_path, class: "text-sm text-gray-500 hover:text-gray-700" %>
-          <%= f.submit "Update Item",
+          <%= link_to t("shared.cancel"), pantry_items_path, class: "text-sm text-gray-500 hover:text-gray-700" %>
+          <%= f.submit t("shared.save"),
                 class: "rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors cursor-pointer" %>
         </div>
       <% end %>

@@ -2,26 +2,26 @@ puts "Seeding database..."
 
 # Ingredients
 ingredients_data = [
-  { name: "Eggs", unit: "units", category: "protein" },
-  { name: "Milk", unit: "ml", category: "dairy" },
-  { name: "Butter", unit: "g", category: "dairy" },
-  { name: "Parmesan cheese", unit: "g", category: "dairy" },
-  { name: "Pasta (spaghetti)", unit: "g", category: "pantry" },
-  { name: "Bacon (pancetta)", unit: "g", category: "protein" },
-  { name: "Garlic", unit: "units", category: "produce" },
-  { name: "Olive oil", unit: "ml", category: "pantry" },
-  { name: "Salt", unit: "g", category: "pantry" },
-  { name: "Black pepper", unit: "g", category: "pantry" },
-  { name: "Rice", unit: "g", category: "grain" },
-  { name: "Tomato (canned)", unit: "g", category: "pantry" },
-  { name: "Onion", unit: "units", category: "produce" },
-  { name: "Bell pepper", unit: "units", category: "produce" },
-  { name: "Carrot", unit: "units", category: "produce" },
-  { name: "Broccoli", unit: "g", category: "produce" },
-  { name: "Soy sauce", unit: "ml", category: "pantry" },
-  { name: "Avocado", unit: "units", category: "produce" },
-  { name: "Bread (slices)", unit: "units", category: "grain" },
-  { name: "Lemon", unit: "units", category: "produce" }
+  { name: "Eggs",             unit: "units", category: "protein",  name_es: "Huevos" },
+  { name: "Milk",             unit: "ml",    category: "dairy",    name_es: "Leche" },
+  { name: "Butter",           unit: "g",     category: "dairy",    name_es: "Mantequilla" },
+  { name: "Parmesan cheese",  unit: "g",     category: "dairy",    name_es: "Queso parmesano" },
+  { name: "Pasta (spaghetti)",unit: "g",     category: "pantry",   name_es: "Pasta (espagueti)" },
+  { name: "Bacon (pancetta)", unit: "g",     category: "protein",  name_es: "Panceta" },
+  { name: "Garlic",           unit: "units", category: "produce",  name_es: "Ajo" },
+  { name: "Olive oil",        unit: "ml",    category: "pantry",   name_es: "Aceite de oliva" },
+  { name: "Salt",             unit: "g",     category: "pantry",   name_es: "Sal" },
+  { name: "Black pepper",     unit: "g",     category: "pantry",   name_es: "Pimienta negra" },
+  { name: "Rice",             unit: "g",     category: "grain",    name_es: "Arroz" },
+  { name: "Tomato (canned)",  unit: "g",     category: "pantry",   name_es: "Tomate (lata)" },
+  { name: "Onion",            unit: "units", category: "produce",  name_es: "Cebolla" },
+  { name: "Bell pepper",      unit: "units", category: "produce",  name_es: "Pimiento" },
+  { name: "Carrot",           unit: "units", category: "produce",  name_es: "Zanahoria" },
+  { name: "Broccoli",         unit: "g",     category: "produce",  name_es: "Brócoli" },
+  { name: "Soy sauce",        unit: "ml",    category: "pantry",   name_es: "Salsa de soja" },
+  { name: "Avocado",          unit: "units", category: "produce",  name_es: "Palta" },
+  { name: "Bread (slices)",   unit: "units", category: "grain",    name_es: "Pan (rebanadas)" },
+  { name: "Lemon",            unit: "units", category: "produce",  name_es: "Limón" }
 ]
 
 ingredients = {}
@@ -29,7 +29,9 @@ ingredients_data.each do |attrs|
   ing = Ingredient.find_or_create_by!(name: attrs[:name]) do |i|
     i.unit = attrs[:unit]
     i.category = attrs[:category]
+    i.name_es = attrs[:name_es]
   end
+  ing.update!(name_es: attrs[:name_es]) if ing.name_es.blank? && attrs[:name_es].present?
   ingredients[attrs[:name]] = ing
 end
 puts "  Created #{ingredients.count} ingredients"

@@ -14,7 +14,7 @@
 
     <div class="flex-1 min-w-0">
       <span class="text-sm <%= @item.checked ? 'line-through text-gray-400' : 'text-gray-900' %>">
-        <%= @item.ingredient.name %>
+        <%= @item.ingredient.localized_name %>
       </span>
       <span class="ml-1.5 text-xs text-gray-500">
         <%= @item.quantity %> <%= @item.ingredient.unit %>

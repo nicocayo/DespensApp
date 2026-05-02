@@ -26,12 +26,26 @@
     <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
       <div class="max-w-5xl mx-auto px-4">
         <div class="flex items-center justify-between h-14">
-          <span class="font-bold text-emerald-600 text-lg">DespensApp</span>
-          <div class="flex gap-1">
-            <%= link_to "Pantry", pantry_items_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
-            <%= link_to "Recipes", recipes_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
-            <%= link_to "Cook", cook_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
-            <%= link_to "Shopping", shopping_lists_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
+          <span class="font-bold text-emerald-600 text-lg"><%= t("app_name") %></span>
+          <div class="flex items-center gap-1">
+            <%= link_to t("nav.pantry"), pantry_items_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
+            <%= link_to t("nav.recipes"), recipes_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
+            <%= link_to t("nav.cook"), cook_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
+            <%= link_to t("nav.shopping"), shopping_lists_path, class: "px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors" %>
+
+            <%# Language switcher %>
+            <div class="ml-3 pl-3 border-l border-gray-200 flex gap-1">
+              <% I18n.available_locales.each do |loc| %>
+                <% active = I18n.locale == loc %>
+                <%= button_to loc.to_s.upcase,
+                      switch_locale_path,
+                      params: { locale: loc },
+                      class: [
+                        "px-2 py-1 rounded text-xs font-semibold transition-colors",
+                        active ? "bg-emerald-600 text-white" : "text-gray-500 hover:bg-gray-100"
+                      ].join(" ") %>
+              <% end %>
+            </div>
           </div>
         </div>
       </div>

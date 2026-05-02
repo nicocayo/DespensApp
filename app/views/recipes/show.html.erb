@@ -21,7 +21,7 @@
         <% end %>
       </div>
     </div>
-    <%= link_to "Edit Recipe", edit_recipe_path(@recipe),
+    <%= link_to t("recipes.edit"), edit_recipe_path(@recipe),
           class: "shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors" %>
   </div>
 
@@ -33,20 +33,20 @@
   <%# Ingredients table %>
   <% if @recipe.recipe_ingredients.any? %>
     <section class="space-y-3">
-      <h2 class="text-base font-semibold text-gray-900">Ingredients</h2>
+      <h2 class="text-base font-semibold text-gray-900"><%= t("recipes.ingredients_section") %></h2>
       <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Ingredient</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Quantity</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">Unit</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"><%= t("pantry.ingredient") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"><%= t("pantry.quantity") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"><%= t("ingredients.unit") %></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
             <% @recipe.recipe_ingredients.each do |ri| %>
               <tr>
-                <td class="px-4 py-3 text-sm text-gray-900"><%= ri.ingredient.name %></td>
+                <td class="px-4 py-3 text-sm text-gray-900"><%= ri.ingredient.localized_name %></td>
                 <td class="px-4 py-3 text-sm text-gray-700"><%= ri.quantity %></td>
                 <td class="px-4 py-3 text-sm text-gray-500"><%= ri.ingredient.unit %></td>
               </tr>
@@ -61,7 +61,7 @@
   <% if @missing.present? %>
     <section class="space-y-3">
       <h2 class="text-base font-semibold text-gray-900">
-        Missing Ingredients
+        <%= t("recipes.missing_section") %>
         <span class="ml-1 inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
           <%= @missing.size %>
         </span>
@@ -70,17 +70,17 @@
         <table class="min-w-full divide-y divide-red-100">
           <thead class="bg-red-50">
             <tr>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600">Ingredient</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600">Need</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600">Have</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600">Gap</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600">Add to list</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600"><%= t("pantry.ingredient") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600"><%= t("recipes.need") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600"><%= t("recipes.have") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600"><%= t("recipes.gap") %></th>
+              <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-red-600"><%= t("recipes.add_to_list") %></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-red-50">
             <% @missing.each do |m| %>
               <tr>
-                <td class="px-4 py-3 text-sm font-medium text-gray-900"><%= m[:ingredient].name %></td>
+                <td class="px-4 py-3 text-sm font-medium text-gray-900"><%= m[:ingredient].localized_name %></td>
                 <td class="px-4 py-3 text-sm text-gray-700"><%= m[:required] %> <%= m[:unit] %></td>
                 <td class="px-4 py-3 text-sm text-gray-700"><%= m[:available] %> <%= m[:unit] %></td>
                 <td class="px-4 py-3 text-sm font-semibold text-red-600"><%= m[:gap] %> <%= m[:unit] %></td>
@@ -108,7 +108,7 @@
                           });
                           document.body.appendChild(form); form.submit();
                         ">
-                        Add
+                        <%= t("shared.add") %>
                       </button>
                     <% end %>
                   <% else %>

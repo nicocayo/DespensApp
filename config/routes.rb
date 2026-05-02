@@ -13,6 +13,8 @@ Rails.application.routes.draw do
     resources :shopping_list_items, only: [ :create, :update, :destroy ]
   end
 
+  post "locale", to: "locales#update", as: :switch_locale
+
   get "cook", to: "cook#index", as: :cook
   post "cook/generate_shopping_list", to: "cook#generate_shopping_list", as: :cook_generate_shopping_list
 end

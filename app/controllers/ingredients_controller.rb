@@ -15,7 +15,7 @@ class IngredientsController < ApplicationController
   def create
     @ingredient = Ingredient.new(ingredient_params)
     if @ingredient.save
-      redirect_to ingredients_path, notice: "Ingredient created."
+      redirect_to ingredients_path, notice: t("ingredients.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,7 +26,7 @@ class IngredientsController < ApplicationController
 
   def update
     if @ingredient.update(ingredient_params)
-      redirect_to ingredients_path, notice: "Ingredient updated."
+      redirect_to ingredients_path, notice: t("ingredients.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class IngredientsController < ApplicationController
 
   def destroy
     @ingredient.destroy
-    redirect_to ingredients_path, notice: "Ingredient deleted."
+    redirect_to ingredients_path, notice: t("ingredients.deleted")
   end
 
   private
@@ -44,6 +44,6 @@ class IngredientsController < ApplicationController
   end
 
   def ingredient_params
-    params.require(:ingredient).permit(:name, :unit, :category)
+    params.require(:ingredient).permit(:name, :unit, :category, :name_en, :name_es)
   end
 end

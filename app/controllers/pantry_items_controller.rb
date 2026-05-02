@@ -13,7 +13,7 @@ class PantryItemsController < ApplicationController
   def create
     @pantry_item = PantryItem.new(pantry_item_params)
     if @pantry_item.save
-      redirect_to pantry_items_path, notice: "Item added to pantry."
+      redirect_to pantry_items_path, notice: t("pantry.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,7 +26,7 @@ class PantryItemsController < ApplicationController
     if @pantry_item.update(pantry_item_params)
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to pantry_items_path, notice: "Item updated." }
+        format.html { redirect_to pantry_items_path, notice: t("pantry.updated") }
       end
     else
       render :edit, status: :unprocessable_entity
@@ -35,7 +35,7 @@ class PantryItemsController < ApplicationController
 
   def destroy
     @pantry_item.destroy
-    redirect_to pantry_items_path, notice: "Item removed from pantry."
+    redirect_to pantry_items_path, notice: t("pantry.deleted")
   end
 
   private

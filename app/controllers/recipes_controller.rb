@@ -19,7 +19,7 @@ class RecipesController < ApplicationController
   def create
     @recipe = Recipe.new(recipe_params)
     if @recipe.save
-      redirect_to @recipe, notice: "Recipe created."
+      redirect_to @recipe, notice: t("recipes.created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -30,7 +30,7 @@ class RecipesController < ApplicationController
 
   def update
     if @recipe.update(recipe_params)
-      redirect_to @recipe, notice: "Recipe updated."
+      redirect_to @recipe, notice: t("recipes.updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -38,7 +38,7 @@ class RecipesController < ApplicationController
 
   def destroy
     @recipe.destroy
-    redirect_to recipes_path, notice: "Recipe deleted."
+    redirect_to recipes_path, notice: t("recipes.deleted")
   end
 
   private
