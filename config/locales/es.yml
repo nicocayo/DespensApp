@@ -4,6 +4,7 @@ es:
 
   nav:
     pantry: "Despensa"
+    ingredients: "Ingredientes"
     recipes: "Recetas"
     cook: "Cocinar"
     shopping: "Compras"

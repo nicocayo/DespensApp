@@ -1,65 +1,86 @@
-<% content_for :title, "My Pantry" %>
+<% content_for :title, t("pantry.title") %>
 
-<div class="space-y-6">
+<div class="space-y-4">
+  <%# Header %>
   <div class="flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">My Pantry</h1>
-    <%= link_to "Add Item", new_pantry_item_path,
+    <h1 class="text-2xl font-bold text-gray-900"><%= t("pantry.title") %></h1>
+    <%= link_to t("pantry.add_item"), new_pantry_item_path,
           class: "inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors" %>
   </div>
 
   <% if @grouped.empty? %>
     <div class="rounded-xl border border-dashed border-gray-300 bg-white py-16 text-center">
-      <p class="text-gray-500 text-sm">Your pantry is empty.</p>
-      <%= link_to "Add your first item", new_pantry_item_path,
+      <p class="text-gray-500 text-sm"><%= t("pantry.empty") %></p>
+      <%= link_to t("pantry.empty_cta"), new_pantry_item_path,
             class: "mt-3 inline-block text-sm font-medium text-emerald-600 hover:text-emerald-700" %>
     </div>
   <% else %>
     <% @grouped.each do |category, items| %>
-      <section>
-        <h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-gray-500">
-          <%= category.to_s.capitalize %>
-        </h2>
-        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <ul class="divide-y divide-gray-100">
-            <% items.each do |item| %>
-              <%= turbo_frame_tag dom_id(item) do %>
-                <li class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div class="flex flex-col gap-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-medium text-gray-900 text-sm"><%= item.ingredient.localized_name %></span>
-                      <span class="text-sm text-gray-600">
-                        <%= item.quantity %> <%= item.ingredient.unit %>
+      <%# Native collapsible — no JS needed, open by default %>
+      <details class="group rounded-xl border border-gray-200 bg-white shadow-sm" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 select-none">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-gray-800"><%= t("ingredients.categories.#{category}", default: category.to_s.humanize) %></span>
+            <span class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">
+              <%= items.size %>
+            </span>
+            <% if items.any?(&:expiring_soon?) %>
+              <span class="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-600">
+                <%= t("pantry.expiring_soon") %>
+              </span>
+            <% end %>
+            <% if items.any?(&:low_stock?) %>
+              <span class="inline-flex items-center rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-600">
+                <%= t("pantry.low_stock") %>
+              </span>
+            <% end %>
+          </div>
+          <%# Chevron rotates when open %>
+          <svg class="h-4 w-4 text-gray-400 transition-transform group-open:rotate-180"
+               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/>
+          </svg>
+        </summary>
+
+        <ul class="divide-y divide-gray-100 border-t border-gray-100">
+          <% items.each do |item| %>
+            <%= turbo_frame_tag dom_id(item) do %>
+              <li class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium text-gray-900 text-sm"><%= item.ingredient.localized_name %></span>
+                    <span class="text-sm text-gray-500">
+                      <%= item.quantity %> <%= item.ingredient.unit %>
+                    </span>
+                    <% if item.expiring_soon? %>
+                      <span class="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
+                        <%= t("pantry.expiring_soon") %>
                       </span>
-                      <% if item.expiring_soon? %>
-                        <span class="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
-                          <%= t("pantry.expiring_soon") %>
-                        </span>
-                      <% end %>
-                      <% if item.low_stock? %>
-                        <span class="inline-flex items-center rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-700">
-                          <%= t("pantry.low_stock") %>
-                        </span>
-                      <% end %>
-                    </div>
-                    <% if item.expires_on.present? %>
-                      <span class="text-xs text-gray-400">Expires <%= item.expires_on.strftime("%b %-d, %Y") %></span>
+                    <% end %>
+                    <% if item.low_stock? %>
+                      <span class="inline-flex items-center rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-700">
+                        <%= t("pantry.low_stock") %>
+                      </span>
                     <% end %>
                   </div>
+                  <% if item.expires_on.present? %>
+                    <span class="text-xs text-gray-400"><%= t("pantry.expires", date: item.expires_on.strftime("%b %-d, %Y")) %></span>
+                  <% end %>
+                </div>
 
-                  <div class="flex shrink-0 items-center gap-2">
-                    <%= link_to t("shared.edit"), edit_pantry_item_path(item),
-                          class: "rounded-md px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 transition-colors" %>
-                    <%= button_to t("shared.delete"), pantry_item_path(item),
-                          method: :delete,
-                          data: { turbo_confirm: t("pantry.confirm_delete", name: item.ingredient.localized_name) },
-                          class: "rounded-md px-3 py-1.5 text-xs font-medium text-red-600 ring-1 ring-red-200 hover:bg-red-50 transition-colors" %>
-                  </div>
-                </li>
-              <% end %>
+                <div class="flex shrink-0 items-center gap-2">
+                  <%= link_to t("shared.edit"), edit_pantry_item_path(item),
+                        class: "rounded-md px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 transition-colors" %>
+                  <%= button_to t("shared.delete"), pantry_item_path(item),
+                        method: :delete,
+                        data: { turbo_confirm: t("pantry.confirm_delete", name: item.ingredient.localized_name) },
+                        class: "rounded-md px-3 py-1.5 text-xs font-medium text-red-600 ring-1 ring-red-200 hover:bg-red-50 transition-colors" %>
+                </div>
+              </li>
             <% end %>
-          </ul>
-        </div>
-      </section>
+          <% end %>
+        </ul>
+      </details>
     <% end %>
   <% end %>
 </div>
