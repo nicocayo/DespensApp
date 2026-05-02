@@ -1,6 +1,9 @@
 class ShoppingListItemsController < ApplicationController
   before_action :set_shopping_list
-  before_action :set_item, only: %i[update destroy]
+  before_action :set_item, only: %i[edit update destroy]
+
+  def edit
+  end
 
   def create
     @item = @shopping_list.shopping_list_items.build(item_params)

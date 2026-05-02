@@ -10,7 +10,7 @@ Rails.application.routes.draw do
     member do
       post :add_to_pantry
     end
-    resources :shopping_list_items, only: [ :create, :update, :destroy ]
+    resources :shopping_list_items, only: [ :create, :edit, :update, :destroy ]
   end
 
   post "locale", to: "locales#update", as: :switch_locale
