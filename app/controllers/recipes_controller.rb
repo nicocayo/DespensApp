@@ -1,5 +1,5 @@
 class RecipesController < ApplicationController
-  before_action :set_recipe, only: %i[show edit update destroy]
+  before_action :set_recipe, only: %i[show edit update destroy cook_pantry]
 
   def index
     @recipes = Recipe.includes(recipe_ingredients: :ingredient).all
@@ -39,6 +39,23 @@ class RecipesController < ApplicationController
   def destroy
     @recipe.destroy
     redirect_to recipes_path, notice: t("recipes.deleted")
+  end
+
+  def cook_pantry
+    used_ids = Array(params[:ingredient_ids]).map(&:to_i)
+    updated = 0
+
+    @recipe.recipe_ingredients.each do |ri|
+      next unless used_ids.include?(ri.ingredient_id)
+      pantry_item = PantryItem.find_by(ingredient_id: ri.ingredient_id)
+      next unless pantry_item  # not in pantry — skip silently
+
+      new_qty = [pantry_item.quantity - ri.quantity, 0].max
+      pantry_item.update!(quantity: new_qty)
+      updated += 1
+    end
+
+    redirect_to @recipe, notice: t("recipes.pantry_updated", count: updated)
   end
 
   private

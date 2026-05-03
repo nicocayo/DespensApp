@@ -60,8 +60,16 @@ es:
     deleted: "Ítem eliminado de la despensa."
     confirm_delete: "¿Eliminar %{name} de la despensa?"
 
+  dark_mode:
+    toggle: "Cambiar tema"
+
   recipes:
     title: "Recetas"
+    cook_pantry: "¡Cocinar!"
+    cook_pantry_hint: "Seleccioná los ingredientes que usaste y los restaremos de tu despensa."
+    cook_pantry_submit: "Actualizar despensa"
+    pantry_updated: "%{count} ingrediente(s) restado(s) de la despensa."
+    pantry_updated_none: "No se actualizó ningún ítem (puede que aún no estén en tu despensa)."
     new: "Nueva Receta"
     edit: "Editar Receta"
     description: "Descripción"

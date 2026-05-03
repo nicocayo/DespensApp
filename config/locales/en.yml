@@ -89,6 +89,9 @@ en:
     deleted: "Item removed from pantry."
     confirm_delete: "Remove %{name} from pantry?"
 
+  dark_mode:
+    toggle: "Toggle theme"
+
   recipes:
     title: "Recipes"
     new: "New Recipe"
@@ -103,6 +106,11 @@ en:
     no_missing: "You have everything!"
     add_to_list: "Add to list"
     pick_list: "Pick a list…"
+    cook_pantry: "Cook it!"
+    cook_pantry_hint: "Select the ingredients you used and we'll subtract them from your pantry."
+    cook_pantry_submit: "Update pantry"
+    pantry_updated: "%{count} ingredient(s) subtracted from pantry."
+    pantry_updated_none: "No pantry items were updated (ingredients may not be in your pantry yet)."
     created: "Recipe created."
     updated: "Recipe updated."
     deleted: "Recipe deleted."

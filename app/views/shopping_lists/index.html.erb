@@ -1,39 +1,39 @@
-<% content_for :title, "Shopping Lists" %>
+<% content_for :title, t("shopping.title") %>
 
 <div class="space-y-6">
   <div class="flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">Shopping Lists</h1>
-    <%= link_to "New List", new_shopping_list_path,
+    <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100"><%= t("shopping.title") %></h1>
+    <%= link_to t("shopping.new"), new_shopping_list_path,
           class: "inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors" %>
   </div>
 
   <% if @shopping_lists.empty? %>
-    <div class="rounded-xl border border-dashed border-gray-300 bg-white py-16 text-center">
-      <p class="text-gray-500 text-sm">No shopping lists yet.</p>
-      <%= link_to "Create your first list", new_shopping_list_path,
-            class: "mt-3 inline-block text-sm font-medium text-emerald-600 hover:text-emerald-700" %>
+    <div class="rounded-xl border border-dashed border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-16 text-center">
+      <p class="text-gray-500 dark:text-gray-400 text-sm"><%= t("shared.empty") %></p>
+      <%= link_to t("shopping.new"), new_shopping_list_path,
+            class: "mt-3 inline-block text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300" %>
     </div>
   <% else %>
     <ul class="space-y-3">
       <% @shopping_lists.each do |list| %>
-        <li class="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm hover:shadow-md transition-shadow">
+        <li class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-5 py-4 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex flex-col gap-0.5 min-w-0">
             <%= link_to shopping_list_path(list),
-                  class: "text-base font-semibold text-gray-900 hover:text-emerald-700 transition-colors truncate" do %>
+                  class: "text-base font-semibold text-gray-900 dark:text-gray-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors truncate" do %>
               <%= list.name %>
             <% end %>
-            <span class="text-xs text-gray-500">
-              <%= list.shopping_list_items.count %> item<%= list.shopping_list_items.count == 1 ? "" : "s" %>
+            <span class="text-xs text-gray-500 dark:text-gray-400">
+              <%= t("shopping.items", count: list.shopping_list_items.count) %>
             </span>
           </div>
 
           <div class="flex shrink-0 items-center gap-2 ml-4">
-            <%= link_to "View", shopping_list_path(list),
-                  class: "rounded-md px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50 transition-colors" %>
-            <%= button_to "Delete", shopping_list_path(list),
+            <%= link_to t("shopping.edit"), shopping_list_path(list),
+                  class: "rounded-md px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-200 dark:ring-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors" %>
+            <%= button_to t("shared.delete"), shopping_list_path(list),
                   method: :delete,
-                  data: { turbo_confirm: "Delete \"#{list.name}\"?" },
-                  class: "rounded-md px-3 py-1.5 text-xs font-medium text-red-600 ring-1 ring-red-200 hover:bg-red-50 transition-colors" %>
+                  data: { turbo_confirm: t("shopping.confirm_delete") },
+                  class: "rounded-md px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 ring-1 ring-red-200 dark:ring-red-800 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" %>
           </div>
         </li>
       <% end %>

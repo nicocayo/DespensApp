@@ -34,8 +34,17 @@ class PantryItemsController < ApplicationController
   end
 
   def destroy
+    category = @pantry_item.ingredient.category.presence || "other"
     @pantry_item.destroy
-    redirect_to pantry_items_path, notice: t("pantry.deleted")
+    respond_to do |format|
+      format.turbo_stream do
+        streams = [turbo_stream.remove(@pantry_item)]
+        category_empty = PantryItem.joins(:ingredient).where(ingredients: { category: category }).none?
+        streams << turbo_stream.remove("category_#{category}") if category_empty
+        render turbo_stream: streams
+      end
+      format.html { redirect_to pantry_items_path, notice: t("pantry.deleted") }
+    end
   end
 
   private
